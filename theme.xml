@@ -48,6 +48,25 @@
   </b:if>
   <b:skin>
     <![CDATA[
+    /*
+    <Group description="Backgrounds" selector="body">
+     <Variable name="body.background.color" description="App Background" type="color" default="#f2f2f7" value="#f2f2f7"/>
+     <Variable name="content.background.color" description="Content Background" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="sidebar.border.color" description="Sidebar Border" type="color" default="#d1d1d6" value="#d1d1d6"/>
+    </Group>
+
+    <Group description="Accents" selector="body">
+     <Variable name="accent.color" description="Accent Color" type="color" default="#ffcc00" value="#ffcc00"/>
+     <Variable name="accent.text.color" description="Accent Text Color" type="color" default="#f4b400" value="#f4b400"/>
+     <Variable name="accent.light.color" description="Accent Light Color" type="color" default="#ffe57f" value="#ffe57f"/>
+    </Group>
+
+    <Group description="Text" selector="body">
+     <Variable name="body.font" description="Font Family" type="font" default="normal normal 14px system-ui, -apple-system, sans-serif" value="normal normal 14px system-ui, -apple-system, sans-serif"/>
+     <Variable name="text.color" description="Primary Text" type="color" default="#000000" value="#000000"/>
+     <Variable name="text.secondary.color" description="Secondary Text" type="color" default="#737373" value="#737373"/>
+    </Group>
+    */
     
 
     * {
@@ -57,13 +76,29 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      background: #fff;
-      color: #171717;
+      font: $(body.font);
+      margin: 0;
+      padding: 0;
+      background-color: $(body.background.color);
+      color: $(text.color);
       height: 100vh;
       overflow: hidden;
+    }
+
+    /* Content Styling */
+    .editor-body ul,
+    .editor-body ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .editor-body li {
+      margin-bottom: 4px;
+    }
+
+    .editor-body a {
+      color: $(accent.text.color); /* Apple Notes Yellow */
+      text-decoration: underline;
     }
 
     .container {
@@ -78,8 +113,8 @@
 
     /* Sidebar */
     aside,.sidebar {
-      background: #fff;
-      border-right: 1px solid #e5e5e5;
+      background: $(body.background.color);
+      border-right: 1px solid $(sidebar.border.color);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -91,9 +126,26 @@
     }
 
     .sidebar-header {
-      padding: 14px 12px;
-      border-bottom: 1px solid #e5e5e5;
+      height: 64px;
+      padding: 0 16px;
+      border-bottom: 1px solid #d1d1d6;
+      display: flex;
+      align-items: center;
     }
+
+    .window-controls {
+      display: flex;
+      gap: 8px;
+      margin-right: 16px;
+    }
+    .control {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .control.red { background: #ff5f56; border: 1px solid #e0443e; }
+    .control.yellow { background: #ffbd2e; border: 1px solid #dea123; }
+    .control.green { background: #27c93f; border: 1px solid #1aab29; }
 
     .sidebar-title {
       font-size: 13px;
@@ -135,12 +187,40 @@
       background: none;
       width: 100%;
       text-align: left;
+      text-decoration: none;
+    }
+
+    .folder-item a, .folder-item:hover, .folder-item:visited, .folder-item:active {
+      text-decoration: none !important;
+      color: inherit;
     }
 
     .folder-item:hover {
       background: #f5f5f5;
     }
 
+    /* Sidebar Active States */
+    /* Index View: Yellow BG, Black Text */
+    .index .folder-item.active {
+      background: #ffcc00;
+      color: #000;
+      font-weight: 600;
+    }
+    .index .folder-item.active .folder-icon {
+      color: #000;
+    }
+
+    /* Item View: Grey BG, Yellow Text/Icon */
+    .item .folder-item.active {
+      background: #e5e5e5;
+      color: #f4b400; /* Darker yellow for text legibility, or #ffcc00 if background is light enough */
+      font-weight: 600;
+    }
+    .item .folder-item.active .folder-icon {
+      color: #f4b400;
+    }
+
+    /* Fallback/Base */
     .folder-item.active {
       background: #e5e5e5;
     }
@@ -211,13 +291,71 @@
       transition: all 0.15s;
     }
 
+    .btn-new-folder a {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
     .btn-new-folder:hover {
       border-color: #d4d4d4;
       background: #f5f5f5;
     }
 
-    .btn-new-folder:active {
-      background: #e5e5e5;
+    /* Sidebar Footer Links (LinkList/PageList) */
+    .sidebar-footer .widget {
+       margin: 0;
+    }
+    
+    .sidebar-footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .sidebar-footer li {
+      display: flex;
+      align-items: center;
+    }
+    
+    .sidebar-footer li:not(:last-child)::after {
+      content: "|";
+      color: #9ca3af;
+      margin-left: 5px;
+      font-size: 11px;
+    }
+
+    .folder-item-footer {
+      display: inline-block;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: none;
+      color: #737373;
+      font-size: 11px;
+      transition: color 0.15s;
+    }
+
+    .folder-item-footer:hover {
+      background: none;
+      text-decoration: underline;
+      color: #404040;
+    }
+    
+    .folder-item-footer .folder-name {
+        font-weight: normal;
+        color: inherit;
+    }
+
+    .btn-new-folder {
+      display: none; /* Hide old button styles if any remain */
     }
 
     /* Notes List */
@@ -232,15 +370,21 @@
     }
 
     .notes-header {
-      background: #FFCC00;
+      background: #fff;
       box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
     }
 
     .notes-header-top {
+      height: 64px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 12px;
+    }
+
+    /* Hide Search in Notes Header on Desktop (it is in Editor Toolbar) */
+    .notes-header-top .search-wrapper {
+        display: none;
     }
 
     .notes-title {
@@ -303,10 +447,23 @@
       padding-right: 12px;
       font-size: 14px;
       border: 1px solid rgba(0, 0, 0, 0.1);
-      border-radius: 6px;
+      border-radius: 50px;
       background: rgba(255, 255, 255, 0.7);
       outline: none;
       transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border: 2px solid $(accent.color);
+      box-shadow: 0 0 0 1px $(accent.color);
+    }
+
+    .note-date-centered {
+      text-align: center;
+      font-size: 13px;
+      color: #8e8e93;
+      margin-bottom: 8px;
     }
 
     .search-input:focus {
@@ -351,8 +508,21 @@
       background: #e5e5e5;
     }
 
+    /* Note List Active States */
     .note-item.active {
       border-bottom-color: transparent;
+    }
+
+    /* Index View: Gray BG for selected (first) item */
+    .index .note-item.active .note-item-content {
+      background: #d1d1d6; /* Light darker grey */
+      color: #000;
+    }
+
+    /* Item View: Yellow BG for selected (current) item */
+    .item .note-item.active .note-item-content {
+      background: $(accent.light.color); /* Lighter yellow */
+      color: $(text.color);
     }
 
     .note-header {
@@ -375,7 +545,7 @@
 
     .note-time {
       font-size: 12px;
-      color: #737373;
+      color: $(text.secondary.color);
       flex-shrink: 0;
     }
 
@@ -393,16 +563,17 @@
     .editor-section {
       display: flex;
       flex-direction: column;
-      background: #fff;
+      background: $(content.background.color);
       height: 100vh;
       min-height: 0;
     }
 
     .editor-toolbar {
+      height: 64px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9.5px 16px;
       border-bottom: 1px solid #e5e5e5;
     }
 
@@ -565,6 +736,11 @@
         max-width: 100vw;
       }
 
+      /* Show Search in Notes Header on Mobile */
+      .notes-header-top .search-wrapper {
+        display: block;
+      }
+
       .editor-section.mobile-visible {
         display: flex;
       }
@@ -579,6 +755,9 @@
       color: #a3a3a3;
       font-size: 15px;
     }
+    
+    /* Reverted Item Page Layout Changes */
+
     section, nav, article, aside, hgroup, header, footer {
     display: flex;
 }
@@ -594,19 +773,42 @@
   <b:include data='blog' name='google-analytics' />
 </head>
 
-<body>
+<body expr:class='data:blog.pageType'>
   <div class='container'>
     <!-- Sidebar -->
     <aside class='sidebar'>
       <div class='sidebar-header'>
-        <a class='home-link' expr:href='data:blog.homepageUrl'>
-
-
-          <div class='notes-title'><data:blog.title/></div>
+        <div class='window-controls'>
+          <span class='control red'></span>
+          <span class='control yellow'></span>
+          <span class='control green'></span>
+        </div>
+        <a class='home-link' expr:href='data:blog.homepageUrl' style='display: flex; align-items: center; gap: 8px; text-decoration: none !important; color: inherit; border-bottom: none;'>
+          <div class='notes-title'>Product Management</div>
         </a>
       </div>
       <div class='divider' />
       <b:section class='sidebar-content' id='sidebar-gadgets' showaddelement='yes'>
+        <!-- Static 'All Notes' Folder -->
+        <b:widget id='HTML99' locked='false' title='All Notes' type='HTML' version='1'>
+          <b:includable id='main'>
+            <div class='folder-group'>
+              <ul class='folder-list'>
+                <li>
+                  <a expr:class='data:blog.pageType == &quot;index&quot; and data:blog.searchLabel == &quot;&quot; ? &quot;folder-item active&quot; : &quot;folder-item&quot;' expr:href='data:blog.homepageUrl'>
+                    <div class='folder-item-left'>
+                      <svg class='icon folder-icon' viewBox='0 0 24 24'>
+                        <path d='M3 7a2 2 0 0 1 2-2h3.2a2 2 0 0 1 1.6.8l1.2 1.6H19a2 2 0 0 1 2 2v7.5A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5V7Z' />
+                      </svg>
+                      <span class='folder-name'>All Notes</span>
+                    </div>
+                    <!-- Optional: Count could be injected if available, omitting for static link -->
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </b:includable>
+        </b:widget>
         <b:widget id='Label1' locked='false' title='Labels' type='Label' version='1'>
           <b:widget-settings>
             <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
@@ -623,7 +825,7 @@
               <ul class='folder-list'>
                 <b:loop values='data:labels' var='label'>
                   <li>
-                    <a class='folder-item' expr:href='data:label.url'>
+                    <a expr:class='data:blog.searchLabel == data:label.name ? &quot;folder-item active&quot; : &quot;folder-item&quot;' expr:href='data:label.url'>
                       <div class='folder-item-left'>
                         <svg class='icon folder-icon' viewBox='0 0 24 24'>
                           <path
@@ -743,17 +945,26 @@
           </b:includable>
         </b:widget>
       </b:section>
-      <div class='sidebar-footer'>
-        <button class='btn-new-folder'>
-          <svg class='icon' viewBox='0 0 24 24'>
-            <path d='M8 21H6a2 2 0 0 1-2-2v-2' />
-            <path d='M18 3l3 3L10 17l-4 1 1-4Z' />
-            <path d='M19 8l-3-3' />
-            <rect height='7' rx='1' width='7' x='3' y='3' />
-          </svg>
-          New Folder
-        </button>
-      </div>
+      <div style='clear: both;' />
+      <b:section class='sidebar-footer' id='sidebar-footer-section' showaddelement='yes'>
+        <b:widget id='LinkList99' locked='false' title='Footer Links' type='LinkList' version='1'>
+          <b:widget-settings>
+            <b:widget-setting name='text-0'>My Website</b:widget-setting>
+            <b:widget-setting name='link-0'>https://emin.devrimfidan.com</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <ul class='folder-list-footer'>
+              <b:loop values='data:links' var='link'>
+                <li><a class='folder-item-footer' expr:href='data:link.target'>
+                  <span class='folder-name'><data:link.name/></span>
+                </a></li>
+              </b:loop>
+            </ul>
+             <b:include name='quickedit'/>
+          </b:includable>
+        </b:widget>
+      </b:section>
     </aside>
 
 
@@ -789,30 +1000,27 @@
           <!-- Notes List -->
           <b:if cond='data:view.isHomepage'>
             <section class='notes-section mobile-visible'>
-              <div class='sidebar-header'>
-                <a class='home-link' expr:href='data:blog.homepageUrl'>
-                  <div class='notes-title'>Notes</div>
-                </a>
-              </div> 
               <div class='notes-header'>
                 <div class='notes-header-top'>
-                  <div class='search-wrapper'>
-                    <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
-                      <div class='search-container'>
-                        <svg class='icon search-icon' viewBox='0 0 24 24'>
-                          <circle cx='11' cy='11' r='7' />
-                          <path d='m21 21-4.3-4.3' />
-                        </svg>
-                        <input class='search-input' name='q' placeholder='Search' type='text' />
-                      </div>
-                    </form>
-                  </div>
+                   <a class='home-link' expr:href='data:blog.homepageUrl' style='display: flex; align-items: center; gap: 8px; text-decoration: none !important; color: inherit;'>
+                      <div class='notes-title'>Notes</div>
+                   </a>
+                   <div class='search-wrapper' style='width: 180px;'>
+                      <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
+                        <div class='search-container'>
+                          <svg class='icon search-icon' viewBox='0 0 24 24'>
+                            <circle cx='11' cy='11' r='7' />
+                            <path d='m21 21-4.3-4.3' />
+                          </svg>
+                          <input class='search-input' name='q' placeholder='Search' type='text' />
+                        </div>
+                      </form>
+                   </div>
                 </div>
               </div>
               <ul class='notes-list'>
-                <b:loop values='data:posts' var='post'>
-                  <li
-                    expr:class='data:post.id == data:blog.pageId ? &quot;note-item active&quot; : &quot;note-item&quot;'>
+                <b:loop index='i' values='data:posts' var='post'>
+                  <li expr:class='data:i == 0 ? "note-item active" : "note-item"'>
                     <a class='note-item-link' expr:href='data:post.url'>
                       <div class='note-item-content'>
                         <div class='note-header'>
@@ -837,43 +1045,118 @@
           <b:if cond='not data:view.isHomepage and not data:view.isError'>
             <section class='notes-section'>
               <div class='notes-header'>
-                <div class='notes-header-top'>
-                  <div class='search-wrapper'>
-                    <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
-                      <div class='search-container'>
-                        <svg class='icon search-icon' viewBox='0 0 24 24'>
-                          <circle cx='11' cy='11' r='7' />
-                          <path d='m21 21-4.3-4.3' />
-                        </svg>
-                        <input class='search-input' name='q' placeholder='Search' type='text' />
-                      </div>
-                    </form>
-                  </div>
+                <div class='sidebar-header'>
+                  <a class='home-link' expr:href='data:blog.homepageUrl' style='display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;'>
+                    <div class='notes-title'>Notes</div>
+                  </a>
                 </div>
               </div>
-              <ul class='notes-list'>
-                <b:loop values='data:posts' var='post'>
-                  <li
-                    expr:class='data:post.id == data:blog.pageId ? &quot;note-item active&quot; : &quot;note-item&quot;'>
-                    <a class='note-item-link' expr:href='data:post.url'>
-                      <div class='note-item-content'>
-                        <div class='note-header'>
-                          <h3 class='note-title'>
-                            <data:post.title />
-                          </h3>
-                          <span class='note-time'>
-                            <data:post.date />
-                          </span>
-                        </div>
-                        <p class='note-preview'>
-                          <data:post.snippet />
-                        </p>
 
-                      </div>
-                    </a>
-                  </li>
-                </b:loop>
+              <!-- Related Posts Logic -->
+              <script>
+                var currentLabel = null;
+                var currentPostId = null;
+              </script>
+
+              <!-- Iterate once to get label and ID -->
+              <b:loop values='data:posts' var='post'>
+                 <script>
+                   currentPostId = "<data:post.id/>";
+                   <b:if cond='data:post.labels'>
+                     currentLabel = "<data:post.labels.first.name/>";
+                   </b:if>
+                 </script>
+              </b:loop>
+
+              <ul class='notes-list' id='related-notes-list'>
+                <!-- JS will populate this -->
+                <li class="note-item" style="padding: 12px; color: #737373; text-align: center;">Loading related notes...</li>
               </ul>
+
+              <script>
+                //<![CDATA[
+                function formatDate(isoString) {
+                  var date = new Date(isoString);
+                  // Simpler date format: "Dec 9, 2025"
+                  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                }
+
+                function loadRelatedPosts() {
+                  if (!currentLabel) {
+                    document.getElementById('related-notes-list').innerHTML = '<li class="note-item" style="padding: 12px; text-align:center;">No related notes found.</li>';
+                    return;
+                  }
+
+                  var feedUrl = '/feeds/posts/summary/-/' + encodeURIComponent(currentLabel) + '?alt=json&max-results=20';
+
+                  fetch(feedUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                      var entries = data.feed.entry || [];
+                      var html = '';
+
+                      if (entries.length === 0) {
+                        html = '<li class="note-item" style="padding: 12px; text-align:center;">No related notes found.</li>';
+                      } else {
+                        entries.forEach(entry => {
+                          var title = entry.title.$t;
+                          var href = entry.link.find(l => l.rel === 'alternate').href;
+                          // Parse ID from tag:tag:blogger.com,1999:blog-ID.post-POSTID
+                          var idRegex = /post-(\d+)/;
+                          var idMatch = idRegex.exec(entry.id.$t);
+                          var postId = idMatch ? idMatch[1] : '';
+                          
+                          var isActive = (postId === currentPostId);
+                          var snippet = entry.summary ? entry.summary.$t.substring(0, 100) + '...' : '';
+                          var date = formatDate(entry.published.$t);
+
+                          html += `
+                            <li class="note-item ${isActive ? 'active' : ''}">
+                              <a class="note-item-link" href="${href}">
+                                <div class="note-item-content">
+                                  <div class="note-header">
+                                    <h3 class="note-title">${title}</h3>
+                                    <span class="note-time">${date}</span>
+                                  </div>
+                                  <p class="note-preview">${snippet}</p>
+                                </div>
+                              </a>
+                            </li>
+                          `;
+                        });
+                      }
+                      document.getElementById('related-notes-list').innerHTML = html;
+                    })
+                    .catch(error => {
+                      console.error('Error fetching related posts:', error);
+                      document.getElementById('related-notes-list').innerHTML = '<li class="note-item" style="padding: 12px; color:red;">Error loading notes.</li>';
+                    });
+                }
+
+                // Execute
+                loadRelatedPosts();
+
+                // Share Function
+                function shareNote() {
+                  const title = document.title;
+                  const url = window.location.href;
+
+                  if (navigator.share) {
+                    navigator.share({
+                      title: title,
+                      url: url
+                    }).catch(console.error);
+                  } else {
+                    // Fallback to clipboard
+                    navigator.clipboard.writeText(url).then(() => {
+                      alert('Link copied to clipboard');
+                    }).catch(err => {
+                      console.error('Could not copy text: ', err);
+                    });
+                  }
+                }
+                //]]>
+              </script>
             </section>
           </b:if>
           <!-- Editor -->
@@ -884,23 +1167,39 @@
                 <b:loop values='data:posts' var='post'>
                   <div class='editor-toolbar'>
                     <div class='toolbar-left'>
-                      <span class='editor-time'>
-                        <data:post.timestamp />
-                      </span>
+                      <a class='btn-icon' expr:href='data:blog.homepageUrl' title='Home'>
+                        <svg class='icon' viewBox='0 0 24 24'>
+                          <path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>
+                          <polyline points='9 22 9 12 15 12 15 22'/>
+                        </svg>
+                      </a>
                     </div>
                     <div class='toolbar-right'>
-                      <button class='btn-icon' title='Share'>
+                      <button class='btn-icon' onclick='shareNote()' title='Share'>
                         <svg class='icon' viewBox='0 0 24 24'>
                           <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                           <path d='M16 6l-4-4-4 4' />
                           <path d='M12 2v14' />
                         </svg>
                       </button>
-                      <button class='btn-icon' title='Delete' />
+                      <div class='search-wrapper' style='width: 200px;'>
+                        <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
+                          <div class='search-container'>
+                            <svg class='icon search-icon' viewBox='0 0 24 24'>
+                              <circle cx='11' cy='11' r='7' />
+                              <path d='m21 21-4.3-4.3' />
+                            </svg>
+                            <input class='search-input' name='q' placeholder='Search' type='text' />
+                          </div>
+                        </form>
+                      </div>
                     </div>
                   </div>
                   <div class='editor-content'>
                     <div class='editor-inner'>
+                      <div class='note-date-centered'>
+                        <data:post.timestamp />
+                      </div>
                       <h1 class='editor-title'>
                         <data:post.title />
                       </h1>
@@ -912,27 +1211,43 @@
                 </b:loop>
               </b:if>
               <b:if cond='data:blog.pageType == &quot;index&quot;'>
+                <div class='editor-toolbar'>
+                  <div class='toolbar-left'>
+                    <a class='btn-icon' expr:href='data:blog.homepageUrl' title='Home'>
+                      <svg class='icon' viewBox='0 0 24 24'>
+                        <path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>
+                        <polyline points='9 22 9 12 15 12 15 22'/>
+                      </svg>
+                    </a>
+                  </div>
+                  <div class='toolbar-right'>
+                    <button class='btn-icon' onclick='shareNote()' title='Share'>
+                      <svg class='icon' viewBox='0 0 24 24'>
+                        <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
+                        <path d='M16 6l-4-4-4 4' />
+                        <path d='M12 2v14' />
+                      </svg>
+                    </button>
+                    <div class='search-wrapper' style='width: 200px;'>
+                      <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
+                        <div class='search-container'>
+                          <svg class='icon search-icon' viewBox='0 0 24 24'>
+                            <circle cx='11' cy='11' r='7' />
+                            <path d='m21 21-4.3-4.3' />
+                          </svg>
+                          <input class='search-input' name='q' placeholder='Search' type='text' />
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
                 <b:loop index='i' values='data:posts' var='post'>
                   <b:if cond='data:i == 0'>
-                    <div class='editor-toolbar'>
-                      <div class='toolbar-left'>
-                        <span class='editor-time'>
-                          <data:post.timestamp />
-                        </span>
-                      </div>
-                      <div class='toolbar-right'>
-                        <button class='btn-icon' title='Share'>
-                          <svg class='icon' viewBox='0 0 24 24'>
-                            <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
-                            <path d='M16 6l-4-4-4 4' />
-                            <path d='M12 2v14' />
-                          </svg>
-                        </button>
-                        <button class='btn-icon' title='Delete' />
-                      </div>
-                    </div>
                     <div class='editor-content'>
                       <div class='editor-inner'>
+                        <div class='note-date-centered'>
+                          <data:post.timestamp />
+                        </div>
                         <h1 class='editor-title'>
                           <data:post.title />
                         </h1>
@@ -957,26 +1272,39 @@
                 <b:loop values='data:posts' var='post'>
                   <div class='editor-toolbar'>
                     <div class='toolbar-left'>
-                      <a class='home-link' expr:href='data:blog.homepageUrl'>
-                        🏠 Home
+                      <a class='btn-icon' expr:href='data:blog.homepageUrl' title='Home'>
+                        <svg class='icon' viewBox='0 0 24 24'>
+                          <path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>
+                          <polyline points='9 22 9 12 15 12 15 22'/>
+                        </svg>
                       </a>
-                      <span class='editor-time'>
-                        <data:post.timestamp />
-                      </span>
                     </div>
                     <div class='toolbar-right'>
-                      <button class='btn-icon' title='Share'>
+                      <button class='btn-icon' onclick='shareNote()' title='Share'>
                         <svg class='icon' viewBox='0 0 24 24'>
                           <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                           <path d='M16 6l-4-4-4 4' />
                           <path d='M12 2v14' />
                         </svg>
                       </button>
-                      <button class='btn-icon' title='Delete' />
+                      <div class='search-wrapper' style='width: 200px;'>
+                        <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
+                          <div class='search-container'>
+                            <svg class='icon search-icon' viewBox='0 0 24 24'>
+                              <circle cx='11' cy='11' r='7' />
+                              <path d='m21 21-4.3-4.3' />
+                            </svg>
+                            <input class='search-input' name='q' placeholder='Search' type='text' />
+                          </div>
+                        </form>
+                      </div>
                     </div>
                   </div>
                   <div class='editor-content'>
                     <div class='editor-inner'>
+                      <div class='note-date-centered'>
+                        <data:post.timestamp />
+                      </div>
                       <h1 class='editor-title'>
                         <data:post.title />
                       </h1>
@@ -988,27 +1316,43 @@
                 </b:loop>
               </b:if>
               <b:if cond='data:blog.pageType == &quot;index&quot;'>
+                <div class='editor-toolbar'>
+                  <div class='toolbar-left'>
+                    <a class='btn-icon' expr:href='data:blog.homepageUrl' title='Home'>
+                      <svg class='icon' viewBox='0 0 24 24'>
+                        <path d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>
+                        <polyline points='9 22 9 12 15 12 15 22'/>
+                      </svg>
+                    </a>
+                  </div>
+                  <div class='toolbar-right'>
+                    <button class='btn-icon' onclick='shareNote()' title='Share'>
+                      <svg class='icon' viewBox='0 0 24 24'>
+                        <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
+                        <path d='M16 6l-4-4-4 4' />
+                        <path d='M12 2v14' />
+                      </svg>
+                    </button>
+                    <div class='search-wrapper' style='width: 200px;'>
+                      <form expr:action='data:blog.homepageUrl + &quot;search&quot;' method='get'>
+                        <div class='search-container'>
+                          <svg class='icon search-icon' viewBox='0 0 24 24'>
+                            <circle cx='11' cy='11' r='7' />
+                            <path d='m21 21-4.3-4.3' />
+                          </svg>
+                          <input class='search-input' name='q' placeholder='Search' type='text' />
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
                 <b:loop index='i' values='data:posts' var='post'>
                   <b:if cond='data:i == 0'>
-                    <div class='editor-toolbar'>
-                      <div class='toolbar-left'>
-                        <span class='editor-time'>
-                          <data:post.timestamp />
-                        </span>
-                      </div>
-                      <div class='toolbar-right'>
-                        <button class='btn-icon' title='Share'>
-                          <svg class='icon' viewBox='0 0 24 24'>
-                            <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
-                            <path d='M16 6l-4-4-4 4' />
-                            <path d='M12 2v14' />
-                          </svg>
-                        </button>
-                        <button class='btn-icon' title='Delete' />
-                      </div>
-                    </div>
                     <div class='editor-content'>
                       <div class='editor-inner'>
+                        <div class='note-date-centered'>
+                          <data:post.timestamp />
+                        </div>
                         <h1 class='editor-title'>
                           <data:post.title />
                         </h1>
