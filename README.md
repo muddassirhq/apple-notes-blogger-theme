@@ -10,7 +10,7 @@ It also serves as a proof of concept that how blogger.com site can be (minimally
 
 ## What this file is
 
-`applenotes.xhtml` is a complete Blogger (XML/XHTML) theme template designed to emulate an Apple Notes-like interface for a Blogger blog. It uses Blogger template tags (`<b:...>`) and includes CSS (inside a `<b:skin>` block) that implements a three-column layout: a left sidebar (folders/labels), a middle notes list, and a main editor/view area.
+`applenotes.xhtml` is a complete Blogger (btw there blogger syntax is a custom non standard html syntax it is neither xhtml not html, so please be prepared to fry your brain to learn it.) theme template designed to emulate an Apple Notes-like interface for a Blogger blog. It uses Blogger template tags (`<b:...>`) and includes CSS (inside a `<b:skin>` block) that implements a three-column layout: a left sidebar (folders/labels), a middle notes list, and a main editor/view area.
 
 The template is intended to be uploaded to Blogger (https://www.blogger.com) as a theme (template) XML file.
 
@@ -27,7 +27,7 @@ The template is intended to be uploaded to Blogger (https://www.blogger.com) as 
 1. Sign in to your Blogger account and go to the blog you want to use.
 2. In the left menu choose `Theme`.
 3. Click the three-dot menu (⋮) near the top-right of the theme preview and choose `Restore` (or the "Backup/Restore" option).
-4. Use the `Upload` option to upload `applenotes.xhtml` or paste its contents into the theme editor.
+4. paste its contents of the theme file into the theme editor.
 5. Save and apply the theme.
 
 Notes:
@@ -76,10 +76,6 @@ This file is provided as-is. Modify and use it for personal or commercial projec
 
 ---
 
-File: `applenotes.xhtml` — last saved with this repository. If you want, I can also:
-
-- Extract the inline CSS into a separate `styles.css` and update the template to reference it (Blogger requires inline skin sections, so this would be for local development only).
-- Add a minimal `preview.html` that renders the static layout outside Blogger for design tweaks.
 
 ## License
 
@@ -123,4 +119,4 @@ There are some resources I want to mention which helped me in writing code for t
 https://support.google.com/blogger/answer/176245?hl=en&ref_topic=6321969&sjid=10366444348212617623-NC (official help page)
 https://www.youtube.com/watch?v=hyWLsqdsuoY (Just Part 1, it has 3 more videos)
 https://github.com/livebloggerofficial/Custom-Blogger-Theme (source code of the youtube tutorial)
-https://bloggercode.orbiona.com/ (Maybe this person was/is a developer of blogger.com, this website is the bible of blogger.com syntax)
+https://bloggercode.orbiona.com/ (Maybe this person was/is a developer of blogger.com, this website is the bible of blogger.com syntax, you will not find any other source to learn blogger syntax)
