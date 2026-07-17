@@ -889,7 +889,7 @@
                       </span>
                     </div>
                     <div class='toolbar-right'>
-                      <button class='btn-icon' title='Share'>
+                      <button class='btn-icon' title='Share' expr:data-share-url='data:post.url' expr:data-share-title='data:post.title'>
                         <svg class='icon' viewBox='0 0 24 24'>
                           <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                           <path d='M16 6l-4-4-4 4' />
@@ -907,6 +907,7 @@
                       <div class='editor-body'>
                         <data:post.body />
                       </div>
+                      <b:include data='post' name='comment_picker' />
                     </div>
                   </div>
                 </b:loop>
@@ -921,7 +922,7 @@
                         </span>
                       </div>
                       <div class='toolbar-right'>
-                        <button class='btn-icon' title='Share'>
+                        <button class='btn-icon' title='Share' expr:data-share-url='data:post.url' expr:data-share-title='data:post.title'>
                           <svg class='icon' viewBox='0 0 24 24'>
                             <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                             <path d='M16 6l-4-4-4 4' />
@@ -965,7 +966,21 @@
                       </span>
                     </div>
                     <div class='toolbar-right'>
-                      <button class='btn-icon' title='Share'>
+                      <b:if cond='data:olderPageUrl'>
+                        <a class='btn-icon' expr:href='data:olderPageUrl' expr:title='data:olderPageTitle'>
+                          <svg class='icon' viewBox='0 0 24 24'>
+                            <path d='M15 18l-6-6 6-6' />
+                          </svg>
+                        </a>
+                      </b:if>
+                      <b:if cond='data:newerPageUrl'>
+                        <a class='btn-icon' expr:href='data:newerPageUrl' expr:title='data:newerPageTitle'>
+                          <svg class='icon' viewBox='0 0 24 24'>
+                            <path d='M9 18l6-6-6-6' />
+                          </svg>
+                        </a>
+                      </b:if>
+                      <button class='btn-icon' title='Share' expr:data-share-url='data:post.url' expr:data-share-title='data:post.title'>
                         <svg class='icon' viewBox='0 0 24 24'>
                           <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                           <path d='M16 6l-4-4-4 4' />
@@ -983,6 +998,7 @@
                       <div class='editor-body'>
                         <data:post.body />
                       </div>
+                      <b:include data='post' name='comment_picker' />
                     </div>
                   </div>
                 </b:loop>
@@ -997,7 +1013,7 @@
                         </span>
                       </div>
                       <div class='toolbar-right'>
-                        <button class='btn-icon' title='Share'>
+                        <button class='btn-icon' title='Share' expr:data-share-url='data:post.url' expr:data-share-title='data:post.title'>
                           <svg class='icon' viewBox='0 0 24 24'>
                             <path d='M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7' />
                             <path d='M16 6l-4-4-4 4' />
@@ -2875,6 +2891,26 @@
       </b:widget>
     </b:section>
   </div>
+  <script type='text/javascript'>
+    //<![CDATA[
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.btn-icon[title="Share"]');
+      if (!btn) return;
+      var url = btn.getAttribute('data-share-url') || window.location.href;
+      var title = btn.getAttribute('data-share-title') || document.title;
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          btn.setAttribute('title', 'Link copied!');
+          setTimeout(function () { btn.setAttribute('title', 'Share'); }, 1500);
+        });
+      } else {
+        window.prompt('Copy this link:', url);
+      }
+    });
+    //]]>
+  </script>
 </body>
 
 </html>
