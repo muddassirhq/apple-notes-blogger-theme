@@ -38,6 +38,18 @@ You can also upload `theme.xml` from the **Restore** option in the same menu.
 | Comment location | Settings → Comments | Embedded |
 | Comment moderation | Settings → Comments | Always, if you allow anonymous comments |
 
+## Running ads
+
+The theme is ready for Google AdSense.
+
+1. In Blogger, open **Earnings → Create AdSense account** and wait for approval.
+2. **Auto ads** start working on their own. On phones, the layout moves up to make room for banner ads, so nothing gets covered.
+3. Want ads in fixed places? Go to **Layout** and add an **AdSense** gadget to:
+   - **Ads below each note**: shows after every post, above the comments
+   - **Sidebar**: shows under your folders
+
+Empty ad slots stay invisible, so the theme looks clean until you add ads.
+
 ## Customize
 
 - **Colours:** edit the `--an-*` variables at the end of the `<b:skin>` block (light and dark sets).
