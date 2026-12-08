@@ -4,11 +4,23 @@ An Apple Notes–inspired theme for [Blogger](https://www.blogger.com), made wit
 
 **Live demo:** [notesapple.blogspot.com](https://notesapple.blogspot.com) · Also running on my own blog, [muddassirhq.blogspot.com](https://muddassirhq.blogspot.com)
 
+![Apple Notes for Blogger in light mode](screenshots/light.jpg)
+
+| Dark mode | Gallery view |
+|---|---|
+| ![Dark mode](screenshots/dark.jpg) | ![Gallery view](screenshots/gallery.jpg) |
+
+![On iPhone: notes list, folders drawer and a note in dark mode](screenshots/mobile.jpg)
+
 ## The story
 
-Blogger is where I was first introduced to web development. For ten years I wanted to build my own theme for it, and with God's grace I finally did.
+I didn't grow up with a laptop or easy internet, but software and the web always fascinated me. A website felt like the easiest way to make a mark, to own a small corner of the internet.
 
-It is also a small proof that a Blogger site can still be minimal and beautiful. It's for the old-school blogger who just wants to write or keep a digital garden, without chasing ad money.
+That curiosity led me to Blogger. I asked a classmate to create a Gmail account for me and share the password. He forgot it, so I made a new one at an internet café. The next year, at a community welfare centre, I met an older student with a Nokia touch phone and asked to borrow it for a while. On that tiny screen, I created my first blog.
+
+I never updated it. Over the next ten years I started blog after blog, but never managed to customise one or keep it going. In undergrad I spent library hours browsing other people's blogs. Honestly, I wanted to learn how they made them so beautiful more than I wanted to write. I tried. What I built was never usable.
+
+This time, with God's grace, I finally did it. This theme is for that kid with the borrowed phone, and for anyone who just wants to write, old school, in a corner of the internet that feels like their own.
 
 ## Features
 
@@ -21,6 +33,7 @@ It is also a small proof that a Blogger site can still be minimal and beautiful.
 - iPhone-style mobile layout with a Folders drawer and a bottom toolbar
 - Comments, a contact form and a pageviews graph, all styled to match
 - Inter font with Apple's gold accent
+- Ready for Google AdSense, with ad slots that stay invisible until you use them
 
 ## Install
 
