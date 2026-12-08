@@ -14,13 +14,21 @@ An Apple Notes–inspired theme for [Blogger](https://www.blogger.com), made wit
 
 ## The story
 
-I didn't grow up with a laptop or easy internet, but software and the web always fascinated me. A website felt like the easiest way to make a mark, to own a small corner of the internet.
+I always wanted a small corner of the internet that was mine.
 
-That curiosity led me to Blogger. I asked a classmate to create a Gmail account for me and share the password. He forgot it, so I made a new one at an internet café. The next year, at a community welfare centre, I met an older student with a Nokia touch phone and asked to borrow it for a while. On that tiny screen, I created my first blog.
+Software fascinated me for as long as I can remember. I did get my hands on a laptop now and then, but never long enough, or freely enough, to actually learn or make anything. Websites looked like the one place where someone like me could still leave a mark. That's how I found Blogger.
 
-I never updated it. Over the next ten years I started blog after blog, but never managed to customise one or keep it going. In undergrad I spent library hours browsing other people's blogs. Honestly, I wanted to learn how they made them so beautiful more than I wanted to write. I tried. What I built was never usable.
+I didn't even have an email address. So I asked a classmate to make a Gmail account for me. He did, told me the username, and then forgot the password. We couldn't get it back. That username was gone forever, and with it the very first thing on the internet that was supposed to be mine. I was heartbroken.
 
-This time, with God's grace, I finally did it. This theme is for that kid with the borrowed phone, and for anyone who just wants to write, old school, in a corner of the internet that feels like their own.
+I made a new account at an internet café and kept going. A year later, at a community welfare centre, I met an older student who had a Nokia touch phone. I asked him if I could borrow it for a little while, and he said yes. On that tiny screen, I made my first blog.
+
+I never updated it.
+
+For the next ten years, blogs came and went. I'd start one, try to make it look like the beautiful blogs I admired, fail, and quietly leave it. In undergrad I spent hours in the library, not reading books, but reading other people's blogs. Honestly, I didn't care much about the words. I wanted to know how they made them look like that. I tried again and again, and nothing I built was ever good enough to use.
+
+This year, with God's grace, I finally made it.
+
+This theme is for the kid who lost his first email before he could use it, and for the boy who borrowed a stranger's phone to make his first blog. If you've ever wanted a little corner of the internet that feels like home, this one is yours too.
 
 ## Features
 
@@ -33,6 +41,9 @@ This time, with God's grace, I finally did it. This theme is for that kid with t
 - iPhone-style mobile layout with a Folders drawer and a bottom toolbar
 - Comments, a contact form and a pageviews graph, all styled to match
 - Inter font with Apple's gold accent
+- Reading time under each note, and a `highlight` class for yellow-marker text
+- Change the colours from Blogger's Customize panel, no code needed
+- Footer links you manage from Layout
 - Ready for Google AdSense, with ad slots that stay invisible until you use them
 
 ## Install
@@ -65,7 +76,10 @@ Empty ad slots stay invisible, so the theme looks clean until you add ads.
 
 ## Customize
 
-- **Colours:** edit the `--an-*` variables at the end of the `<b:skin>` block (light and dark sets).
+- **Colours (no code):** open **Theme → Customize → Advanced → Apple Notes colours** and pick your accent, buttons, highlight and sidebar colours. Dark mode keeps its own palette.
+- **Colours (code):** edit the `--an-*` variables at the end of the `<b:skin>` block.
+- **Highlight text in a post:** switch the post editor to HTML view and wrap words in `<span class="highlight">…</span>`.
+- **Footer links:** in **Layout**, add a **Link List** gadget to *Sidebar footer links*.
 - **Column widths:** `.container { grid-template-columns: 280px 360px 1fr; }`
 - **Widgets:** add, remove or reorder them from **Layout** in Blogger.
 
@@ -87,4 +101,4 @@ If you use this theme, please keep the **"Theme by @muddassirhq"** link in the s
 
 Contributions, issues and pull requests are welcome.
 
-— Muddassir ([@muddassirhq](https://github.com/muddassirhq))
+— MuddassirHQ ([@muddassirhq](https://github.com/muddassirhq))
