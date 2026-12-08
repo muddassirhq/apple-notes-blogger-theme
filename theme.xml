@@ -66,6 +66,15 @@ try{var t=localStorage.getItem('mhq-theme');if(t==='light'||t==='dark'){document
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap' rel='stylesheet'/>
 <b:skin><![CDATA[
+/* Variable definitions
+   ====================
+   <Group description="Apple Notes colours" selector="body">
+     <Variable name="an.accent" description="Accent: links, icons and folders" type="color" default="#e0a800" value="#e0a800"/>
+     <Variable name="an.button" description="Buttons and dots" type="color" default="#f5b800" value="#f5b800"/>
+     <Variable name="an.highlight" description="Selected note and text highlight" type="color" default="#ffe27a" value="#ffe27a"/>
+     <Variable name="an.sidebar" description="Sidebar background" type="color" default="#f5f5f4" value="#f5f5f4"/>
+   </Group>
+*/
     
     
 
@@ -1159,6 +1168,17 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
 .editor-body .google-auto-placed { margin: 1.6em 0 !important; clear: both; }
 .notes-list .google-auto-placed { list-style: none; margin: 8px 0 !important; grid-column: 1 / -1; }
 .container { padding-top: var(--an-ad-top, 0px); padding-bottom: var(--an-ad-bottom, 0px); transition: padding .2s; }
+:root { --an-accent: $(an.accent); --an-accent-strong: $(an.button); --an-select: $(an.highlight); --an-sidebar: $(an.sidebar); }
+.an-readtime { font-size: 13px; color: var(--an-text-3); margin: -6px 0 16px; }
+.editor-body .highlight, .editor-body mark { background: var(--an-select); color: inherit; border-radius: 3px; padding: 0 2px; }
+.sidebar-links { display: block; padding: 2px 10px 0; }
+.sidebar-links.no-items { display: none; }
+.sidebar-links .widget { margin: 0; }
+.sidebar-links .widget > h2 { display: none; }
+.sidebar-links ul { list-style: none; display: flex; flex-wrap: wrap; margin: 0; padding: 0; font-size: 12px; line-height: 1.8; }
+.sidebar-links li + li::before { content: "|"; color: var(--an-text-3); margin: 0 8px; }
+.sidebar-links a { color: var(--an-text-2) !important; text-decoration: none; }
+.sidebar-links a:hover { color: var(--an-accent) !important; }
 /* ~ end of the finishing touches ~ */
 ]]></b:skin>
   <b:include data='blog' name='all-head-content'/>
@@ -1419,15 +1439,8 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
         </b:widget>
       </b:section>
       <div class='sidebar-footer'>
-        <button class='btn-new-folder'>
-          <svg class='icon' viewBox='0 0 24 24'>
-            <path d='M8 21H6a2 2 0 0 1-2-2v-2'/>
-            <path d='M18 3l3 3L10 17l-4 1 1-4Z'/>
-            <path d='M19 8l-3-3'/>
-            <rect height='7' rx='1' width='7' x='3' y='3'/>
-          </svg>
-          New Folder
-        </button>
+        <!-- Footer links: add a Link List gadget here from Layout. -->
+        <b:section class='sidebar-links' id='sidebar-links' maxwidgets='2' name='Sidebar footer links' showaddelement='yes'/>
         <!-- A little thank-you note. Please keep it if you use this theme. -->
         <a class='theme-credit' href='https://github.com/muddassirhq/apple-notes-blogger-theme' rel='noopener' target='_blank'>Theme by @muddassirhq</a>
       </div>
@@ -2727,6 +2740,7 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
   var label=labelM?decodeURIComponent(labelM[1].replace(/\+/g,' ')):null;
   var title=label?label.replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}):archM?(archM[2]?new Date(+archM[1],+archM[2]-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}):archM[1]):isSearch?'Search':blogTitle;
   if(!isItem) document.body.classList.add('is-listview');
+  if(labelM||archM) document.title=title+' · '+blogTitle;
 
   var fl=document.querySelectorAll('.folder-item');
   for(var f=0;f<fl.length;f++){ if(fl[f].pathname===path) fl[f].classList.add('active'); if(/\/search\/label\/pinned$/i.test(fl[f].pathname) && fl[f].parentNode) fl[f].parentNode.style.display='none'; }
@@ -2894,6 +2908,14 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
     if(t!==lastT){ root.style.setProperty('--an-ad-top', t+'px'); lastT=t; }
   }
   setInterval(fit, 1500);
+})();
+
+// A gentle reading time under each note's title
+(function(){
+  var t=document.querySelector('.editor-title'), b=document.querySelector('.editor-body'); if(!t||!b) return;
+  var words=(b.innerText||b.textContent||'').trim().split(/\s+/).filter(Boolean).length; if(words<40) return;
+  var el=document.createElement('div'); el.className='an-readtime'; el.textContent=Math.max(1,Math.round(words/220))+' min read';
+  t.parentNode.insertBefore(el,t.nextSibling);
 })();
 
 // Light, dark or auto. Remembered for every reader.
