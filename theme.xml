@@ -1146,6 +1146,19 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
 .theme-credit { display: flex; align-items: center; gap: 6px; margin: 2px 10px 0; padding: 4px 0; font-size: 12px; color: var(--an-text-2) !important; text-decoration: none; }
 .theme-credit::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--an-accent-strong); flex: none; }
 .theme-credit:hover { color: var(--an-accent) !important; }
+.an-ad-slot { display: none; }
+.an-ad-slot.is-placed:not(.no-items) { display: block; margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--an-sep); }
+.an-ad-slot .widget { margin: 0 0 16px; }
+.an-ad-slot .widget > h2, .an-ad-slot .widget > h3 { display: none; }
+.an-ad-slot .widget::before, #sidebar-gadgets > .AdSense::before { content: "Advertisement"; display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--an-text-3); margin: 0 0 8px; }
+#sidebar-gadgets > .AdSense { order: 2; }
+#sidebar-gadgets > .AdSense::before { padding: 6px 10px 4px; margin: 0; }
+#sidebar-gadgets > .AdSense > h2 { display: none; }
+#sidebar-gadgets > .AdSense .widget-content { padding: 0 10px; overflow: hidden; }
+.an-ad-slot ins.adsbygoogle, #sidebar-gadgets ins.adsbygoogle { display: block; max-width: 100%; }
+.editor-body .google-auto-placed { margin: 1.6em 0 !important; clear: both; }
+.notes-list .google-auto-placed { list-style: none; margin: 8px 0 !important; grid-column: 1 / -1; }
+.container { padding-top: var(--an-ad-top, 0px); padding-bottom: var(--an-ad-bottom, 0px); transition: padding .2s; }
 /* ~ end of the finishing touches ~ */
 ]]></b:skin>
   <b:include data='blog' name='all-head-content'/>
@@ -2599,7 +2612,9 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
   </div>
 
   <!-- Footer section for Layout widgets -->
-  <b:section class='footer-section' id='footer-section' showaddelement='yes'/>
+  <!-- Ad slot below each note. Add an AdSense gadget here from Layout. It stays invisible until you do. -->
+    <b:section class='an-ad-slot' id='post-ads' maxwidgets='2' name='Ads below each note' showaddelement='yes'/>
+    <b:section class='footer-section' id='footer-section' showaddelement='yes'/>
 
   <!-- Mobile Notes Drawer -->
   <div aria-hidden='true' class='mobile-notes-drawer-overlay' id='mobileNotesOverlay'/>
@@ -2864,6 +2879,21 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
   function apply(m){ sec.classList.toggle('is-gallery', m==='gallery'); if(m==='gallery') fill(); b.innerHTML='<svg class="icon" viewBox="0 0 24 24">'+(m==='gallery'?lI:gI)+'</svg>'; b.title=m==='gallery'?'View as List':'View as Gallery'; b.setAttribute('aria-label',b.title); }
   b.addEventListener('click',function(){ var n=get()==='gallery'?'list':'gallery'; try{ localStorage.setItem(K,n); }catch(e){} apply(n); });
   hdr.appendChild(b); apply(get());
+})();
+
+// Ads that feel at home: a slot under every note, and room for mobile banner ads
+(function(){
+  var slot=document.getElementById('post-ads'), inner=document.querySelector('.editor-inner');
+  if(slot && inner){ var body=inner.querySelector('.editor-body'); if(body && body.nextSibling){ inner.insertBefore(slot, body.nextSibling); } else { inner.appendChild(slot); } slot.classList.add('is-placed'); }
+  var root=document.documentElement, lastB=-1, lastT=-1;
+  function fit(){
+    var b=0, t=0, ads=document.querySelectorAll('ins.adsbygoogle[data-anchor-status="displayed"]');
+    for(var i=0;i<ads.length;i++){ var rc=ads[i].getBoundingClientRect(); if(rc.height<1) continue;
+      if(rc.bottom>=window.innerHeight-2) b=Math.max(b,Math.round(rc.height)); else if(rc.top<=2) t=Math.max(t,Math.round(rc.height)); }
+    if(b!==lastB){ root.style.setProperty('--an-ad-bottom', b+'px'); lastB=b; }
+    if(t!==lastT){ root.style.setProperty('--an-ad-top', t+'px'); lastT=t; }
+  }
+  setInterval(fit, 1500);
 })();
 
 // Light, dark or auto. Remembered for every reader.
