@@ -45,6 +45,10 @@ This theme is for the kid who lost his first email before he could use it, and f
 - Change the colours from Blogger's Customize panel, no code needed
 - Footer links you manage from Layout
 - Ready for Google AdSense, with ad slots that stay invisible until you use them
+- Pages in the sidebar, each with a page icon, and pages that open like notes
+- Tables with rounded borders that scroll sideways on phones
+- Pull down to refresh on phones
+- A **Write a comment** button, so Blogger's comment box only loads when someone wants to write
 
 ## Install
 
@@ -61,6 +65,23 @@ You can also upload `theme.xml` from the **Restore** option in the same menu.
 | Allow blog feed | Settings → Site feed | Full (the notes list and gallery read from it) |
 | Comment location | Settings → Comments | Embedded |
 | Comment moderation | Settings → Comments | Always, if you allow anonymous comments |
+| Mobile theme | Theme → ▾ (next to Customize) → Mobile settings | **Desktop**, or phones get Blogger's plain mobile theme. The Save button moves up after you pick Desktop |
+
+### Comments, or no comments
+
+Many blogs don't want comments, and that's fine. Set **Settings → Comments → Comment location** to **Hide** and the comments section, count and button disappear from every note. To close one post only, open it in the editor, then **Post settings → Comments → Don't allow, hide existing**. If you choose **Don't allow, show existing**, old comments stay and the Write a comment button goes away.
+
+### Pages in the sidebar
+
+| Want to | Do this |
+|---|---|
+| Hide the whole Pages group | **Layout →** the Pages gadget **→** turn it off, or remove it |
+| Hide one page but keep it published | **Layout → Pages gadget → Edit**, untick that page |
+| Show a new page | Same place, tick it. Blogger doesn't add new pages on its own |
+
+## Want a digital garden instead?
+
+[Sliding Garden](https://github.com/muddassirhq/sliding-garden-blogger-theme) is a sister theme built on the same look: notes slide in as panes, `[[wiki links]]` connect them, every note shows its backlinks, and a garden map shows the whole blog. See it live at [slidinggarden.blogspot.com](https://slidinggarden.blogspot.com).
 
 ## Running ads
 

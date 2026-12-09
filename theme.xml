@@ -1126,10 +1126,12 @@ aside.sidebar .sidebar-header, .notes-header, .editor-toolbar {
 .an-c-time { font-size: 12px; color: var(--an-text-3); }
 .an-c-text { font-size: 14px; line-height: 1.55; color: var(--an-text); white-space: pre-wrap; word-wrap: break-word; margin-top: 3px; }
 .an-c-empty { font-size: 14px; color: var(--an-text-2); padding: 4px 0 8px; }
-.an-c-form { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--an-sep); }
+.an-c-form.is-open { border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--an-sep); }
+.an-c-btn { padding: 9px 16px; border: 0; border-radius: 10px; background: var(--an-fill); color: var(--an-accent); font: 600 14px var(--an-font); cursor: pointer; }
+.an-c-btn:hover { background: var(--an-select-soft); }
 .an-c-frame { display: block; width: 100%; height: 300px; border: 0; background: #fff; }
 .comments:empty, #comments { display: none; }
-@media (max-width: 767px) { .an-comments { padding: 0 16px 56px; } }
+@media (max-width: 767px) { .an-comments { padding: 0 16px calc(96px + env(safe-area-inset-bottom)); } }
 aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0 !important; }
 .notes-section { border-left: 0 !important; border-right: 1px solid var(--an-sep) !important; }
 .editor-section { border: 0 !important; }
@@ -1180,6 +1182,23 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
 .sidebar-links a { color: var(--an-text-2) !important; text-decoration: none; }
 .sidebar-links a:hover { color: var(--an-accent) !important; }
 /* ~ end of the finishing touches ~ */
+/* pages gadget, and tables in notes */
+#sidebar-gadgets > #PageList1 { order: 1; }
+.page-group:not(:has(li)) { display: none; }
+.page-group .folder-item { justify-content: flex-start; }
+.editor-body table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: separate; border-spacing: 0; border: 1px solid var(--an-sep); border-radius: 10px; font-size: 14px; margin: 1.2em 0; }
+.editor-body th, .editor-body td { border: 0; border-bottom: 1px solid var(--an-sep); padding: 8px 12px; text-align: left; vertical-align: top; }
+.editor-body tr:last-child > td, .editor-body tr:last-child > th { border-bottom: 0; }
+.editor-body td + td, .editor-body th + th, .editor-body th + td, .editor-body td + th { border-left: 1px solid var(--an-sep); }
+.editor-body th { background: var(--an-fill); font-weight: 600; }
+/* pull to refresh on phones */
+.an-ptr { display: none; }
+@media (max-width: 767px) {
+.an-ptr { display: block; flex: none; height: 0; overflow: visible; position: relative; z-index: 2; text-align: center; font-size: 12px; font-weight: 500; color: var(--an-text-3); opacity: 0; transition: opacity .15s; }
+.an-ptr.is-on { opacity: 1; }
+.an-ptr span { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 999px; background: var(--an-fill); }
+.an-ptr.is-ready span { color: var(--an-text); background: var(--an-select-soft); }
+}
 ]]></b:skin>
   <b:include data='blog' name='all-head-content'/>
   <b:if cond='(data:widgets any (w =&gt; w.type == &quot;AdSense&quot;) or data:blog.adsenseClientId) and not data:blog.adsenseAutoAds'>
@@ -1304,6 +1323,35 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
      <b:include name='quickedit'/>
     </div>
   </b:includable>
+        </b:widget>
+        <b:widget id='PageList1' locked='false' title='Pages' type='PageList' version='1'>
+          <b:includable id='main'>
+            <div class='folder-group page-group'>
+              <div class='folder-group-label'>
+                <data:title/>
+              </div>
+              <ul class='folder-list'>
+                <b:loop values='data:links' var='link'>
+                  <b:if cond='data:link.href != data:blog.homepageUrl'>
+                    <li>
+                      <a class='folder-item' expr:href='data:link.href'>
+                        <b:class cond='data:link.isCurrentPage' name='active'/>
+                        <div class='folder-item-left'>
+                          <svg class='icon folder-icon' viewBox='0 0 24 24'>
+                            <path d='M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z'/>
+                            <path d='M14 3v5h5'/>
+                          </svg>
+                          <span class='folder-name'>
+                            <data:link.title/>
+                          </span>
+                        </div>
+                      </a>
+                    </li>
+                  </b:if>
+                </b:loop>
+              </ul>
+            </div>
+          </b:includable>
         </b:widget>
         <b:widget id='Label1' locked='false' title='Labels' type='Label' version='1'>
           <b:widget-settings>
@@ -1591,7 +1639,7 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
                         <data:post.body/>
                       </div>
                     </div>
-                    <div class='an-comments' expr:data-blog-id='data:blog.blogId' expr:data-post-id='data:post.id'/>
+                    <b:if cond='data:post.allowComments'><div class='an-comments' expr:data-blog-id='data:blog.blogId' expr:data-open='data:post.allowNewComments' expr:data-post-id='data:post.id'/></b:if>
                   </div>
                 </b:loop>
               </b:if>
@@ -1637,7 +1685,7 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
           </b:if>
           <b:if cond='not data:view.isHomepage and not data:view.isError'>
             <main class='editor-section mobile-visible'>
-              <b:if cond='data:blog.pageType == &quot;item&quot;'>
+              <b:if cond='data:blog.pageType in {&quot;item&quot;,&quot;static_page&quot;}'>
                 <b:loop values='data:posts' var='post'>
                   <div class='editor-toolbar'>
                     <div class='toolbar-left'>
@@ -1682,7 +1730,7 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
                         <data:post.body/>
                       </div>
                     </div>
-                    <div class='an-comments' expr:data-blog-id='data:blog.blogId' expr:data-post-id='data:post.id'/>
+                    <b:if cond='data:post.allowComments'><div class='an-comments' expr:data-blog-id='data:blog.blogId' expr:data-open='data:post.allowNewComments' expr:data-post-id='data:post.id'/></b:if>
                   </div>
                 </b:loop>
               </b:if>
@@ -2731,7 +2779,7 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
   var sec=document.querySelector('.notes-section'); if(!sec) return;
   var list=sec.querySelector('.notes-list'); if(!list) return;
   var path=location.pathname, qs=location.search;
-  var isItem=/\/\d{4}\/\d{2}\/[^\/]+\.html$/.test(path);
+  var isItem=/\/\d{4}\/\d{2}\/[^\/]+\.html$/.test(path)||/^\/p\/[^\/]+\.html$/.test(path);
   var isSearch=/^\/search\/?$/.test(path);
   var isHome=(path==='/'||path==='') && !/updated-max|[?&]q=/.test(qs);
   var labelM=path.match(/^\/search\/label\/([^\/?]+)/);
@@ -2824,9 +2872,14 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
 (function(){
   var box=document.querySelector('.an-comments'); if(!box) return;
   var pid=box.getAttribute('data-post-id'), bid=box.getAttribute('data-blog-id'); if(!pid||!bid) return;
-  box.innerHTML='<h4 class="an-c-title">Comments</h4><ol class="an-c-list"></ol><div class="an-c-form"><iframe class="an-c-frame" title="Post a comment" frameborder="0" scrolling="no"></iframe></div>';
-  var fr=box.querySelector('iframe');
-  fr.src='https://www.blogger.com/comment/frame/'+bid+'?po='+pid+'&hl=en&saa=85391&origin='+encodeURIComponent(location.origin)+'&skin=contempo';
+  box.innerHTML='<h4 class="an-c-title">Comments</h4><ol class="an-c-list"></ol><div class="an-c-form"><button type="button" class="an-c-btn">Write a comment</button></div>';
+  var fr=document.createElement('iframe'); fr.className='an-c-frame'; fr.title='Post a comment'; fr.setAttribute('frameborder','0'); fr.setAttribute('scrolling','no');
+  function openForm(){ var f=box.querySelector('.an-c-form'); if(!f||fr.parentNode) return;
+    fr.src='https://www.blogger.com/comment/frame/'+bid+'?po='+pid+'&hl=en&saa=85391&origin='+encodeURIComponent(location.origin)+'&skin=contempo';
+    f.innerHTML=''; f.appendChild(fr); f.classList.add('is-open'); }
+  if(box.getAttribute('data-open')==='false'){ var f0=box.querySelector('.an-c-form'); f0.parentNode.removeChild(f0); }
+  else box.querySelector('.an-c-btn').addEventListener('click',openForm);
+  if(/^#comment-form/.test(location.hash)) openForm();
   window.addEventListener('message',function(e){
     if(!/blogger\.com$/.test((e.origin||'').replace(/:\d+$/,''))) return;
     var d=e.data; try{ if(typeof d==='string') d=JSON.parse(d); }catch(x){ var m=/(\d{2,4})/.exec(String(e.data)); if(m && /height/i.test(String(e.data))) fr.style.height=(+m[1]+44)+'px'; return; }
@@ -2947,6 +3000,47 @@ aside.sidebar { border-right: 1px solid var(--an-sep) !important; border-left: 0
 
 //]]>
 </script>
+<script type='text/javascript'>//<![CDATA[
+// Pull down to refresh on phones, the way Notes does it. By MuddassirHQ (@muddassirhq)
+(function () {
+  var phone = function () { return window.matchMedia('(max-width: 767px)').matches; };
+  function scroller(sels) {
+    for (var i = 0; i < sels.length; i++) { var n = document.querySelector(sels[i]); if (n && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n; }
+    return null;
+  }
+  function attach(sc) {
+    if (!sc) return;
+    var ptr = document.createElement('div'), txt = document.createElement('span'), p = null;
+    ptr.className = 'an-ptr'; txt.textContent = 'Pull to refresh'; ptr.appendChild(txt); sc.parentNode.insertBefore(ptr, sc);
+    sc.addEventListener('touchstart', function (e) {
+      if (!phone() || sc.scrollTop > 0 || e.touches.length !== 1) return;
+      p = { x: e.touches[0].clientX, y: e.touches[0].clientY, dy: 0, on: false };
+    }, { passive: true });
+    sc.addEventListener('touchmove', function (e) {
+      if (!p) return;
+      var dx = e.touches[0].clientX - p.x, dy = e.touches[0].clientY - p.y;
+      if (!p.on) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || sc.scrollTop > 0) { p = null; return; }
+        p.on = true; ptr.classList.add('is-on'); sc.style.transition = 'none';
+      }
+      if (e.cancelable) e.preventDefault();
+      p.dy = Math.min(140, Math.max(0, dy) * 0.5);
+      sc.style.transform = 'translateY(' + p.dy.toFixed(0) + 'px)';
+      var ready = p.dy > 64; ptr.classList.toggle('is-ready', ready); txt.textContent = ready ? 'Release to refresh' : 'Pull to refresh';
+    }, { passive: false });
+    function end() {
+      if (!p) return; var d = p; p = null; if (!d.on) return;
+      sc.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)';
+      if (d.dy > 64) { txt.textContent = 'Refreshing…'; sc.style.transform = 'translateY(48px)'; setTimeout(function () { location.reload(); }, 150); }
+      else { sc.style.transform = ''; ptr.classList.remove('is-on', 'is-ready'); }
+    }
+    sc.addEventListener('touchend', end); sc.addEventListener('touchcancel', end);
+  }
+  attach(scroller(['.notes-section.mobile-visible .notes-list']));
+  attach(scroller(['.editor-section.mobile-visible .editor-content', '.editor-section.mobile-visible']));
+})();
+//]]></script>
 </body>
 
 </html>
